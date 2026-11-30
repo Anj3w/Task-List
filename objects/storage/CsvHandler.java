@@ -34,9 +34,13 @@ public class CsvHandler {
     // Method to load tasks from CSV file
     public List<Task> loadTasks() throws IOException {
         List<Task> tasks = new ArrayList<>();
+        File file = new File(filePath);
 
+        if (!file.exists()) {
+            return tasks; // Return empty list if file does not exist
+        }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             reader.readLine(); // Skip header
 
