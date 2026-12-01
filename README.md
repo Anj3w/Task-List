@@ -63,18 +63,18 @@ Setup and Installation
 
 - Prerequisites
     - Java JDk 17 or newer
-        You can check with java -version
+        - You can check with java -version
     - Git
 
 - Step 1: Clone Repository
-    git clone https://github.com/Anj3w/Task-List.git
-    cd Task-List
+    - git clone https://github.com/Anj3w/Task-List.git
+    - cd Task-List
 
 - Step 2: Compile the Java source
-    Running from the repository root:
-        javac objects/model/Task.java objects/storage/CsvHandler.java objects/ui/CommandLineInterface.java
+    - Running from the repository root:
+        - javac objects/model/Task.java objects/storage/CsvHandler.java objects/ui/CommandLineInterface.java
 
 - Step 3: Run the Application
-    Launch the command-line interface:
-        java objects.ui.CommandLineInterface
+    - Launch the command-line interface:
+        - java objects.ui.CommandLineInterface
 
