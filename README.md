@@ -45,18 +45,18 @@ Tech Stack
 
 Project Structure
 Task-List/
-    - objects/
-        - model/
-            - Task.java                 # Task data model + urgency logic
-        - storage/
-            - CsvHandler.java           # CSV save/load
-        - ui/
-            - CommandLineInterface.java # Menu loop and main() entry point
-    - blocker.bat                       # Windows script that kills gaming apps
-    - docs/
-        - system-diagram.png            # Architecture diagram
-    - tasks.csv                         # Created automatically on first save
-    - README.md
+├── objects/
+│   ├── model/
+│   │   └── Task.java                 # Task data model + urgency logic
+│   ├── storage/
+│   │   └── CsvHandler.java           # CSV save/load
+│   └── ui/
+│       └── CommandLineInterface.java # Menu loop and main() entry point
+├── blocker.bat                       # Windows script that kills gaming apps
+├── docs/
+│   └── system-diagram.png            # Architecture diagram
+├── tasks.csv                         # Created automatically on first save
+└── README.md
 
 
 Setup and Installation
