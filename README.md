@@ -9,7 +9,7 @@ Project Goal (MVP)
 - Convert the object info and push it into a csv file to store it past the single instance of the program [x]
 - Be able to parse info and pull it back from the csv to recreate objects and visualize the stored information [x]
 - Create basic CLI interface to view tasks on the list with the given info correlating to them
-- Use bash scripts to call on commands like "pkill" to shut down applications when a task is given the urgent status
+- Use Windows batch scripts to call on commands like "taskkill" to shut down applications when a task is given the urgent status
 
 Final Product (V1.0)
 Works as basic user-input task list that shuts down gaming applications when detecting urgent tasks
@@ -24,8 +24,8 @@ How It Works
 
 2. Storage (CsvHandler): The tasks that are created are stored within the tasks.csv so they are still there when the program closes. When the program starts, it reads all of the tasks that have been previously stored and rebuilds all of the task objects from that. 
 
-3. Interface and blocker (CommandLineInterface & blocker.sh): A text menu that allows the user to view, add, and save tasks to the csv. 
-The Run Blocker Check looks at tasks and finds if there are any urgent ones present to then run a bash script that uses pkill to close gaming applications. 
+3. Interface and blocker (CommandLineInterface & blocker.bat): A text menu that allows the user to view, add, and save tasks to the csv. 
+The Run Blocker Check looks at tasks and finds if there are any urgent ones present to then run a bash script that uses taskkill to close gaming applications. 
 
 
 Tech Stack
@@ -36,7 +36,7 @@ Tech Stack
     - java.io
     - java.util
 - External tools
-    - pkill
+    - Windows Batch Script
     - Git / GitHub
     - VS Code
 - Data Storage
@@ -52,7 +52,7 @@ Task-List/
 │   │   └── CsvHandler.java           # CSV save/load
 │   └── ui/
 │       └── CommandLineInterface.java # Menu loop and main() entry point
-├── blocker.sh                        # Bash script that kills gaming apps
+├── blocker.bat                       # Windows script that kills gaming apps
 ├── docs/
 │   └── system-diagram.png            # Architecture diagram
 ├── tasks.csv                         # Created automatically on first save
@@ -72,8 +72,9 @@ Setup and Installation
 
 - Step 2: Compile the Java source
     Running from the repository root:
-        javac -d bin objects/model/Task.java objects/storage/CsvHandler.java 
-        objects/ui/CommandLineInterface.java
+        javac objects/model/Task.java objects/storage/CsvHandler.java objects/ui/CommandLineInterface.java
 
-TBD
+- Step 3: Run the Application
+    Launch the command-line interface:
+        java objects.ui.CommandLineInterface
 
