@@ -8,11 +8,11 @@ Project Goal (MVP)
 - Create the java object of Task which stores fields of information [x]
 - Convert the object info and push it into a csv file to store it past the single instance of the program [x]
 - Be able to parse info and pull it back from the csv to recreate objects and visualize the stored information [x]
-- Create basic CLI interface to view tasks on the list with the given info correlating to them
-- Use Windows batch scripts to call on commands like "taskkill" to shut down applications when a task is given the urgent status
+- Create basic CLI interface to view tasks on the list with the given info correlating to them [x]
+- Use Windows batch scripts to call on commands like "taskkill" to shut down applications when a task is given the urgent status [x]
 
 Final Product (V1.0)
-Works as basic user-input task list that shuts down gaming applications when detecting urgent tasks
+Works as basic user-input task list that shuts down gaming applications when detecting urgent tasks [x]
 
 Future Plans
 - Automatically grab assignments from Brightspace to create tasks for them
