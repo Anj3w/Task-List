@@ -24,7 +24,9 @@ How It Works
 
 2. Storage (CsvHandler): The tasks that are created are stored within the tasks.csv so they are still there when the program closes. When the program starts, it reads all of the tasks that have been previously stored and rebuilds all of the task objects from that. 
 
-3. Interface and blocker (CommandLineInterface & blocker.bat): A text menu that allows the user to view, add, and save tasks to the csv. 
+3. Snooze Feature: Users can temporarily silence urgent alerts on tasks for a set amount of minutes changing the task to non-urgent until the given timeframe is up, allowing gaming apps to open.
+
+4. Interface and blocker (CommandLineInterface & blocker.bat): A text menu that allows the user to view, add, and save tasks to the csv. 
 The Run Blocker Check looks at tasks and finds if there are any urgent ones present to then run a bash script that uses taskkill to close gaming applications. 
 
 
@@ -69,6 +71,9 @@ Setup and Installation
 - Step 1: Clone Repository
     - git clone https://github.com/Anj3w/Task-List.git
     - cd Task-List
+
+    - Switch Branch
+        - git switch Snooze_Feature
 
 - Step 2: Compile the Java source
     - Running from the repository root:
