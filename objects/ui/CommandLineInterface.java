@@ -29,8 +29,9 @@ public class CommandLineInterface {
         IO.println("1. View Task List");
         IO.println("2. Add New Task");
         IO.println("3. Run Blocker Check");
-        IO.println("4. Save and Exit");
-        IO.print("Select an option (1-4): ");
+        IO.println("4. Snooze Task");
+        IO.println("5. Save and Exit");
+        IO.print("Select an option (1-5): ");
     }
 
     // views tasks in the list
@@ -85,6 +86,44 @@ public class CommandLineInterface {
             triggerProcessBlocker();
         } else {
             IO.println("System status: You're in the clear, Have fun!");
+        }
+    }
+
+    // Snooze task Method
+    private void snoozeTask() {
+        IO.println("\n--- Snooze Task ---");
+        if (tasks.isEmpty()) {
+            IO.println("No tasks available to snooze.");
+            return;
+        }
+
+        viewTasks();
+        IO.print("\nEnter task number to snooze (1-" + tasks.size() + "): ");
+        String indexInput = IO.readln().trim();
+
+        try {
+            int taskNumber = Integer.parseInt(indexInput);
+            if (taskNumber < 1 || taskNumber > tasks.size()) {
+                IO.println("Invalid task number.");
+                return;
+            }
+
+            Task selectedTask = tasks.get(taskNumber - 1);
+
+            IO.print("Enter snooze duration in minutes: ");
+            String minutesInput = IO.readln().trim();
+            long minutes = Long.parseLong(minutesInput);
+
+            if (minutes <= 0) {
+                IO.println("Duration must be greater than zero.");
+                return;
+            }
+
+            selectedTask.snooze(minutes);
+            IO.println("Task \"" + selectedTask.getName() + "\" snoozed for " + minutes + " minutes.");
+
+        } catch (NumberFormatException e) {
+            IO.println("Invalid input. Please enter valid numbers.");
         }
     }
 
@@ -144,6 +183,9 @@ public class CommandLineInterface {
                     runBlockerCheck();
                     break;
                 case "4":
+                    snoozeTask();
+                    break;
+                case "5":
                     saveAndExit();
                     running = false;
                     break;

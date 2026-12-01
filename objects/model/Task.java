@@ -10,6 +10,9 @@ public class Task {
     private String name;
     private LocalDateTime dueDate;
 
+    // New snooze feature
+    private LocalDateTime snoozedUntil;
+
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
     // Constructor for new Task
@@ -18,11 +21,13 @@ public class Task {
         this.id = UUID.randomUUID().toString();
         this.name = name;
         this.dueDate = dueDate;
+        this.snoozedUntil = null;
+        
     }
 
     // Constructor for existing Task
 
-    public Task(String id, String name, LocalDateTime dueDate) {
+    public Task(String id, String name, LocalDateTime dueDate, LocalDateTime snoozedUntil) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Task name cannot be null or empty");
         }
@@ -33,6 +38,7 @@ public class Task {
         this.id = id;
         this.name = name;
         this.dueDate = dueDate;
+        this.snoozedUntil = snoozedUntil;
     }
 
 
@@ -40,8 +46,30 @@ public class Task {
     public boolean isUrgent() {
         LocalDateTime now = LocalDateTime.now();
 
+        if (snoozedUntil != null && now.isBefore(snoozedUntil)) {
+            return false;
+        }
+
         LocalDateTime urgentThreshold = dueDate.minusHours(36);
         return now.isAfter(urgentThreshold) && now.isBefore(dueDate);
+    }
+
+    // Method to snooze the task
+    public void snooze(long minutes) {
+        if (minutes <= 0) {
+            throw new IllegalArgumentException("Snooze duration must be greater than zero.");
+        }
+        this.snoozedUntil = LocalDateTime.now().plusMinutes(minutes);
+    }
+
+    // Clears the snooze
+    public void clearSnooze() {
+        this.snoozedUntil = null;
+    }
+
+    // Check if the task is snoozed
+    public boolean isSnoozed() {
+        return snoozedUntil != null && LocalDateTime.now().isBefore(snoozedUntil);
     }
 
     // Getters and Setters
@@ -63,6 +91,10 @@ public class Task {
 
     public LocalDateTime getDueDate() {
         return dueDate;
+    }
+
+    public LocalDateTime getSnoozedUntil() {
+        return snoozedUntil;
     }
 
     public void setDueDate(LocalDateTime dueDate) {

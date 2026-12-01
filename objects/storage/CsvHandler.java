@@ -18,14 +18,18 @@ public class CsvHandler {
     // Method to save tasks to CSV file
     public void saveTasks(List<Task> tasks) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            writer.write("id,name,dueDate");
+            writer.write("id,name,dueDate,snoozedUntil");
             writer.newLine();
 
             for (Task task : tasks) {
+                String snoozedStr = (task.getSnoozedUntil() == null) ? "NULL" : task.getSnoozedUntil().format(DATE_FORMATTER);
+                
                 writer.write(String.join(",",
-                        task.getId(),
-                        task.getName(),
-                        task.getDueDate().format(DATE_FORMATTER)));
+                        escapeCsv(task.getId()),
+                        escapeCsv(task.getName()),
+                        task.getDueDate().format(DATE_FORMATTER),
+                        snoozedStr
+                    ));
                 writer.newLine();
             }
         }
@@ -90,6 +94,7 @@ public class CsvHandler {
     }
 
     // Parses a CSV line into a Task object
+    // Updated to include snoozedUntil
     private Task parseCsvLine(String line) {
         List<String> tokens = parseCsvTokens(line);
         if (tokens.size() < 3) {
@@ -98,10 +103,22 @@ public class CsvHandler {
 
         String id = tokens.get(0);
         String name = tokens.get(1);
-
         LocalDateTime dueDate = LocalDateTime.parse(tokens.get(2), DATE_FORMATTER);
 
-        return new Task(id, name, dueDate);
+        LocalDateTime snoozedUntil = null;
+        if (tokens.size() >= 4 && !tokens.get(3).equalsIgnoreCase("NULL") && !tokens.get(3).trim().isEmpty()) {
+            snoozedUntil = LocalDateTime.parse(tokens.get(3), DATE_FORMATTER);
+        }
+
+        return new Task(id, name, dueDate, snoozedUntil);
+    }
+
+    // Method to allow commas and quotes in CSV double quotes
+    private String escapeCsv(String value) {
+        if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
     }
 
     
