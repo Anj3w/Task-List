@@ -90,25 +90,25 @@ public class CommandLineInterface {
 
     // Executes the bash script to kill gaming applications
     private void triggerProcessBlocker() {
-        File scriptFile = new File("blocker.sh");
+        File scriptFile = new File("blocker.bat");
         if (!scriptFile.exists()) {
-            System.err.println("⚠️ Warning: blocker.sh script was not found in the root directory.");
+            IO.println("Warning: blocker.bat script was not found in the root directory.");
             return;
         }
 
         try {
-            ProcessBuilder pb = new ProcessBuilder("bash", "blocker.sh");
-            pb.inheritIO(); // Streams bash output directly to console
+            ProcessBuilder pb = new ProcessBuilder("cmd.exe", "/c", "blocker.bat");
+            pb.inheritIO(); // Streams standard output and error directly to the console
             Process process = pb.start();
             int exitCode = process.waitFor();
 
             if (exitCode == 0) {
-                IO.println("Blocker script executed successfully.");
+                IO.println("Process blocker completed successfully.");
             } else {
-                IO.println("Blocker script finished with exit code: " + exitCode);
+                IO.println("Process blocker finished with exit code: " + exitCode);
             }
         } catch (IOException | InterruptedException e) {
-            IO.println("Error executing blocker.sh: " + e.getMessage());
+            IO.println("Error executing blocker.bat: " + e.getMessage());
         }
     }
 

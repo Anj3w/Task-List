@@ -65,7 +65,6 @@ Setup and Installation
     - Java JDk 17 or newer
         You can check with java -version
     - Git
-    - A Bash shell
 
 - Step 1: Clone Repository
     git clone https://github.com/Anj3w/Task-List.git
